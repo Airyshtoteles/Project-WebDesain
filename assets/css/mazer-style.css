@@ -1,0 +1,233 @@
+/* Dashboard Layout */
+:root {
+    --sidebar-width: 260px;
+    --sidebar-bg: #fff;
+    --sidebar-color: #25396f;
+    --primary-color: #435ebe;
+    --body-bg: #f2f7ff;
+    --text-color: #25396f;
+    --card-bg: #fff;
+    --card-header-color: #25396f;
+    --border-color: #f2f7ff;
+}
+
+[data-bs-theme="dark"] {
+    --sidebar-bg: #1b1b29;
+    --sidebar-color: #fff;
+    --body-bg: #151521;
+    --text-color: #b3b3b3;
+    --card-bg: #1e1e2d;
+    --card-header-color: #fff;
+    --border-color: #2b2b40;
+}
+
+body {
+    background-color: var(--body-bg);
+    color: var(--text-color);
+    font-family: 'Nunito', sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#app {
+    display: flex;
+    min-height: 100vh;
+}
+
+#sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+    overflow-y: auto;
+}
+
+#sidebar .sidebar-wrapper {
+    padding: 2rem;
+}
+
+#sidebar .sidebar-header {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#sidebar .sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#sidebar .sidebar-item {
+    margin-bottom: 0.5rem;
+}
+
+#sidebar .sidebar-link {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    color: var(--sidebar-color);
+    text-decoration: none;
+    border-radius: 0.5rem;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+#sidebar .sidebar-link:hover {
+    background-color: rgba(67, 94, 190, 0.1);
+    color: var(--primary-color);
+}
+
+#sidebar .sidebar-link.active {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+#sidebar .sidebar-link i {
+    margin-right: 1rem;
+    font-size: 1.1rem;
+}
+
+#main {
+    margin-left: var(--sidebar-width);
+    padding: 2rem;
+    width: calc(100% - var(--sidebar-width));
+    transition: all 0.3s;
+}
+
+header.mb-3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.page-heading {
+    margin-bottom: 2rem;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--card-header-color);
+}
+
+/* Card Enhancements for Mazer feel */
+.card {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 25px 0 rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.5rem;
+    font-weight: 700;
+    color: var(--card-header-color);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Gradients for Dashboard Cards */
+.bg-primary-gradient {
+    background: linear-gradient(45deg, #435ebe, #5872d6);
+    color: #fff !important;
+}
+.bg-primary-gradient .card-header,
+.bg-primary-gradient .card-text,
+.bg-primary-gradient .card-title,
+.bg-primary-gradient i {
+    color: #fff !important;
+}
+
+.bg-success-gradient {
+    background: linear-gradient(45deg, #198754, #20c997);
+    color: #fff !important;
+}
+.bg-success-gradient .card-header,
+.bg-success-gradient .card-text,
+.bg-success-gradient .card-title,
+.bg-success-gradient i {
+    color: #fff !important;
+}
+
+.bg-info-gradient {
+    background: linear-gradient(45deg, #0dcaf0, #3dd5f3);
+    color: #fff !important;
+}
+.bg-info-gradient .card-header,
+.bg-info-gradient .card-text,
+.bg-info-gradient .card-title,
+.bg-info-gradient i {
+    color: #fff !important;
+}
+
+/* Header User Profile */
+.user-menu {
+    cursor: pointer;
+}
+.user-menu .user-name h6 {
+    font-weight: 600;
+    color: var(--text-color);
+}
+.user-menu .user-name p {
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+/* Dark Mode Specifics */
+[data-bs-theme="dark"] .table {
+    color: var(--text-color);
+    --bs-table-color: var(--text-color);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--border-color);
+}
+
+[data-bs-theme="dark"] .form-control, 
+[data-bs-theme="dark"] .form-select {
+    background-color: #151521;
+    border-color: #2b2b40;
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+[data-bs-theme="dark"] .modal-header,
+[data-bs-theme="dark"] .modal-footer {
+    border-color: var(--border-color);
+}
+
+[data-bs-theme="dark"] .close {
+    color: #fff;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    #sidebar {
+        left: -100%;
+    }
+    #sidebar.active {
+        left: 0;
+    }
+    #main {
+        margin-left: 0;
+        width: 100%;
+    }
+}

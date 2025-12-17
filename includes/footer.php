@@ -25,9 +25,8 @@
         const toggleDark = document.getElementById('toggle-dark');
         const html = document.documentElement;
 
-        // Check local storage
-        if (localStorage.getItem('theme') === 'dark') {
-            html.setAttribute('data-bs-theme', 'dark');
+        // Sync button state with current theme (set in header)
+        if (html.getAttribute('data-bs-theme') === 'dark') {
             if(toggleDark) toggleDark.checked = true;
         }
 

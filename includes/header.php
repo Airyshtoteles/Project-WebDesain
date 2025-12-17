@@ -23,6 +23,13 @@
 
     <!-- Custom Mazer-like Style -->
     <link rel="stylesheet" href="/project1/assets/css/mazer-style.css">
+    
+    <script>
+        // Prevent white flash by setting theme immediately
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-bs-theme', 'dark');
+        }
+    </script>
 </head>
 <body>
     <div id="app">

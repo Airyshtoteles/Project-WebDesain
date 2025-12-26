@@ -98,37 +98,4 @@ $extra_js = '
 </script>
 ';
 include '../../includes/footer.php'; 
-?>                <select class="form-select" id="product_id" name="product_id" required>
-                    <option value="">Pilih Barang</option>
-                    <?php while($p = $products->fetch_assoc()): ?>
-                        <option value="<?php echo $p['id']; ?>">
-                            <?php echo $p['name']; ?> (Stok: <?php echo $p['stock']; ?>)
-                        </option>
-                    <?php endwhile; ?>
-                </select>
-            </div>
-            <div class="mb-3">
-                <label for="quantity" class="form-label">Jumlah Masuk</label>
-                <input type="number" class="form-control" id="quantity" name="quantity" min="1" required>
-            </div>
-            <div class="mb-3">
-                <label for="notes" class="form-label">Catatan</label>
-                <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
-            </div>
-            <button type="submit" class="btn btn-success">Simpan Transaksi</button>
-        </form>
-    </div>
-</div>
-
-<script>
-function validateTransaction() {
-    var qty = document.getElementById('quantity').value;
-    if (qty <= 0) {
-        alert('Jumlah harus lebih dari 0');
-        return false;
-    }
-    return true;
-}
-</script>
-
-<?php include '../../includes/footer.php'; ?>
+?>

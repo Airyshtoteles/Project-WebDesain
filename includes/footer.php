@@ -3,10 +3,10 @@
             <footer class="mt-5">
                 <div class="footer clearfix mb-0 text-muted">
                     <div class="float-start">
-                        <p>2025 &copy; Toko iPhone</p>
+                        <p></p>
                     </div>
                     <div class="float-end">
-                        <p>Crafted with <span class="text-danger"><i class="bi bi-heart"></i></span> by <a href="#">Admin</a></p>
+                        <p></p>
                     </div>
                 </div>
             </footer>

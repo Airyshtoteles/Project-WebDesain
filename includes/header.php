@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aplikasi Stok Barang - Toko iPhone</title>
+    <title>Sistem Inventory - Puang Dalle Store</title>
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -39,16 +39,8 @@
                 <div class="sidebar-header">
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-apple fs-4 text-primary"></i>
-                            <span class="fw-bold fs-5">Toko iPhone</span>
-                        </div>
-                        <div class="theme-toggle d-flex gap-2 align-items-center">
-                            <i class="bi bi-sun-fill fs-6"></i>
-                            <div class="form-check form-switch fs-6">
-                                <input class="form-check-input me-0" type="checkbox" id="toggle-dark" style="cursor: pointer;">
-                                <label class="form-check-label"></label>
-                            </div>
-                            <i class="bi bi-moon-fill fs-6"></i>
+                            <img src="/project1/assets/logo.jpeg" alt="Logo" style="height: 30px; border-radius: 50%;">
+                            <span class="fw-bold fs-5">Puang Dalle Store</span>
                         </div>
                     </div>
                 </div>
@@ -112,18 +104,30 @@
 
         <!-- Main Content -->
         <div id="main">
-            <header class="mb-3">
+            <header class="mb-3 d-flex align-items-center">
                 <a href="#" class="burger-btn d-block d-xl-none">
                     <i class="bi bi-justify fs-3"></i>
                 </a>
-                <div class="user-menu d-flex align-items-center">
-                    <div class="user-name text-end me-3">
-                        <h6 class="mb-0 text-gray-600"><?php echo isset($_SESSION['name']) ? $_SESSION['name'] : 'User'; ?></h6>
-                        <p class="mb-0 text-sm text-gray-600"><?php echo (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') ? 'Administrator' : 'Staff Gudang'; ?></p>
+                
+                <div class="d-flex align-items-center ms-auto gap-3">
+                    <div class="theme-toggle d-flex gap-2 align-items-center">
+                        <i class="bi bi-sun-fill fs-6"></i>
+                        <div class="form-check form-switch fs-6">
+                            <input class="form-check-input me-0" type="checkbox" id="toggle-dark" style="cursor: pointer;">
+                            <label class="form-check-label"></label>
+                        </div>
+                        <i class="bi bi-moon-fill fs-6"></i>
                     </div>
-                    <div class="user-img d-flex align-items-center">
-                        <div class="avatar bg-<?php echo (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') ? 'primary' : 'success'; ?> text-white rounded-circle d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">
-                            <i class="bi bi-person-fill"></i>
+
+                    <div class="user-menu d-flex align-items-center">
+                        <div class="user-name text-end me-3">
+                            <h6 class="mb-0 text-gray-600"><?php echo isset($_SESSION['name']) ? $_SESSION['name'] : 'User'; ?></h6>
+                            <p class="mb-0 text-sm text-gray-600"><?php echo (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') ? 'Administrator' : 'Staff Gudang'; ?></p>
+                        </div>
+                        <div class="user-img d-flex align-items-center">
+                            <div class="avatar bg-<?php echo (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') ? 'primary' : 'success'; ?> text-white rounded-circle d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
                         </div>
                     </div>
                 </div>

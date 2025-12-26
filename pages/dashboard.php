@@ -69,7 +69,7 @@ include '../includes/header.php';
 <div class="row mb-4">
     <div class="col-md-12">
         <h2>Dashboard</h2>
-        <p>Selamat datang di Sistem Pengelolaan Stok Toko iPhone</p>
+        <p>Selamat datang di Sistem Inventory Puang Dalle Store</p>
     </div>
 </div>
 

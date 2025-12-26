@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         if (password_verify($password, $user['password'])) {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['name'] = $user['name'];
-            $_SESSION['role'] = $user['role'] ?? 'staff';
+            $_SESSION['role'] = $user['role'];
             header("Location: pages/dashboard.php");
             exit();
         } else {
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             max-width: 400px;
             width: 100%;
             padding: 0;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
         }
     </style>
 </head>

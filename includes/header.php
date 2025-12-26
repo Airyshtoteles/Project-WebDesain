@@ -60,6 +60,7 @@
                         </a>
                     </li>
                     
+                    <?php if(isset($_SESSION['role']) && $_SESSION['role'] == 'admin'): ?>
                     <li class="sidebar-title" style="margin-top: 1rem; font-size: 0.8rem; color: #aaa; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Master Data</li>
                     
                     <li class="sidebar-item">
@@ -74,6 +75,7 @@
                             <span>Barang</span>
                         </a>
                     </li>
+                    <?php endif; ?>
 
                     <li class="sidebar-title" style="margin-top: 1rem; font-size: 0.8rem; color: #aaa; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Transaksi</li>
 
@@ -116,11 +118,11 @@
                 </a>
                 <div class="user-menu d-flex align-items-center">
                     <div class="user-name text-end me-3">
-                        <h6 class="mb-0 text-gray-600"><?php echo isset($_SESSION['name']) ? $_SESSION['name'] : 'Admin'; ?></h6>
-                        <p class="mb-0 text-sm text-gray-600">Administrator</p>
+                        <h6 class="mb-0 text-gray-600"><?php echo isset($_SESSION['name']) ? $_SESSION['name'] : 'User'; ?></h6>
+                        <p class="mb-0 text-sm text-gray-600"><?php echo (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') ? 'Administrator' : 'Staff Gudang'; ?></p>
                     </div>
                     <div class="user-img d-flex align-items-center">
-                        <div class="avatar bg-primary text-white rounded-circle d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">
+                        <div class="avatar bg-<?php echo (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') ? 'primary' : 'success'; ?> text-white rounded-circle d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">
                             <i class="bi bi-person-fill"></i>
                         </div>
                     </div>

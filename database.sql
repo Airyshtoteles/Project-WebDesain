@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS users (
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     name VARCHAR(100) NOT NULL,
+    role ENUM('admin', 'staff') DEFAULT 'staff',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -38,6 +39,10 @@ CREATE TABLE IF NOT EXISTS transactions (
     FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
 );
 
--- Insert default admin user (password: password)
-INSERT INTO users (username, password, name) VALUES 
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator');
+-- Insert default admin user (password: admin)
+INSERT INTO users (username, password, name, role) VALUES 
+('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator', 'admin');
+
+-- Insert staff user (password: staff123)
+INSERT INTO users (username, password, name, role) VALUES 
+('staff', '$2y$10$xK8cLvqHHKlEQK6Hm0hKouGxMGp5o0Y6/HoA0xqOPQhME8l1O9J.2', 'Staff Gudang', 'staff');

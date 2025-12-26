@@ -1,5 +1,6 @@
 <?php
 require_once '../../includes/auth.php';
+requireAdmin(); // Only admin can access this page
 include '../../includes/header.php';
 ?>
 
